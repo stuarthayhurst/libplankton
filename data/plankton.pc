@@ -1,0 +1,12 @@
+prefix=/usr/local
+planktonincludedir=${prefix}/include
+
+Name: libplankton
+Description: C++ header-only library to provide vectorised mathematical operations
+URL: https://github.com/stuarthayhurst/libplankton
+Version: 0.0.1
+License: MIT
+Maintainer: Stuart Hayhurst (https://github.com/stuarthayhurst/libplankton)
+Requires: glm
+Cflags: -I${planktonincludedir}
+Libs: -lm
