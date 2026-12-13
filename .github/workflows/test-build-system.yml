@@ -1,0 +1,53 @@
+# This workflow will build and run the tests, then test an install
+name: Whole project compilation and test
+
+on:
+  push:
+    branches: '**'
+  pull_request:
+    branches: '**'
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, ubuntu-26.04-arm]
+        compiler: [{package: g++-16, command: g++-16}, {package: clang-19, command: clang++-19}]
+        stdlib: [libstdc++-16-dev]
+    runs-on: ${{ matrix.os }}
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Set up Python 3.15
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.15'
+
+    - name: Install build dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install --no-install-recommends make pkg-config
+        sudo apt-get install ${{ matrix.compiler.package }} ${{ matrix.stdlib }}
+
+    - name: Test tests build target
+      run: |
+        CXX="${{ matrix.compiler.command }}" make tests -j$(nproc)
+
+    - name: Verify built object
+      run: |
+        ls build/mathsTest
+
+    - name: (DEBUG + ASan + UBSan) Build tests
+      run: |
+        make clean
+        ARCH="${{ matrix.os.arch }}" CXX="${{ matrix.compiler.command }}" DEBUG="true" make tests -j$(nproc)
+
+    - name: (DEBUG + ASan + UBSan) Run maths tester
+      run: |
+        ./launch.sh --maths
+
+    - name: Test headers install target
+      run: |
+        sudo make headers
