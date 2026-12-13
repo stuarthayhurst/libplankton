@@ -30,6 +30,7 @@ jobs:
         sudo apt-get update
         sudo apt-get install --no-install-recommends make pkg-config
         sudo apt-get install ${{ matrix.compiler.package }} ${{ matrix.stdlib }}
+        sudo apt-get install --no-install-recommends libglm-dev
 
     - name: Test tests build target
       run: |
