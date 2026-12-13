@@ -91,10 +91,6 @@ ifneq ($(VALGRIND_SAFE),true)
   endif
 endif
 
-ifeq ($(DISABLE_MONO_POOL),true)
-  CXXFLAGS += -DENABLE_MONO_POOL=0
-endif
-
 #Client arguments
 ifneq ($(USE_SYSTEM),true)
   PROJECT_ROOT := $(dir $(realpath $(firstword $(MAKEFILE_LIST))))
