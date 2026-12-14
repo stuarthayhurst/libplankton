@@ -12,10 +12,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-26.04, ubuntu-26.04-arm]
+        os: [{runner: ubuntu-26.04, arch: x86-64}, {runner: ubuntu-26.04-arm, arch: unset}]
         compiler: [{package: g++-16, command: g++-16}, {package: clang-19, command: clang++-19}]
         stdlib: [libstdc++-16-dev]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os.runner }}
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
 
     steps:
@@ -34,7 +34,7 @@ jobs:
 
     - name: Test tests build target
       run: |
-        CXX="${{ matrix.compiler.command }}" make tests -j$(nproc)
+        ARCH="${{ matrix.os.arch }}" CXX="${{ matrix.compiler.command }}" make tests -j$(nproc)
 
     - name: Verify built object
       run: |
