@@ -35,7 +35,7 @@
 
 ## Usage:
   - Compiling with `-fno-math-errno` will provide much better results
-  - Only C++-23 is supported
+  - Only C++-26 is supported
   - Results are only "good enough", no effort is made to keep results compliant with any given standard
     - Its usage designed for real-time graphics, not anything requiring precision
 
