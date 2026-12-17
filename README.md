@@ -28,8 +28,6 @@
     - If using clang++, use `CXX="clang++" make [TARGET]`
       - `USE_LLVM_CPP=true` might be useful for systems without (a new enough) GCC
     - When swapping between different compilers, run `make clean`
-  - ### Libraries:
-    - `libglm-dev`
   - ### Linting:
     - `clang-tidy (22+)`
 

@@ -270,7 +270,7 @@ CheckOptions:
   - key: misc-const-correctness.WarnPointersAsValues
     value: true
   - key: misc-include-cleaner.IgnoreHeaders
-    value: glm/.*;experimental/.*
+    value: experimental/.*
   - key: readability-operators-representation.BinaryOperators
     value: '&&;&=;&;|;~;!;!=;||;|=;^;^='
   - key: readability-operators-representation.OverloadedOperators
