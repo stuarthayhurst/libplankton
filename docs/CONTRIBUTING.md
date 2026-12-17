@@ -12,29 +12,25 @@
 
 ## Build system:
   - ### Targets:
-    - `build`, `all`, `tests`, `debug`, `library`, `threads` and `lint*` support `-j[CORE COUNT]`
-    - `make build` - Builds the demo
-    - `make all` - Builds the demo and the tests
+    - `build`, `all`, `tests`, `debug`, `maths` and `lint*` support `-j[CORE COUNT]`
+    - `make build` - Builds the tests
+    - `make all` - Builds the tests
     - `make tests` - Builds the tests
     - `make debug` - Runs `make build` in debug mode
     - `make debug-all` - Runs `make all` in debug mode
-    - `make library` - Builds `build/libtangle.so`
-    - `make threads` - Builds a test program for the thread pool
-    - `make install` - Installs `libtangle.so` to the system
-      - The install path can be configured, by setting the environment variable `INSTALL_DIR`
-    - `make headers` - Installs libtangle headers and `tangle.pc` to the system
-      - The install path can be configured, by setting the environment variable `HEADER_DIR`
-    - `make uninstall` - Removes installed library and headers
+    - `make maths` - Builds the tests
+    - `make headers` - Installs libplankton headers and `plankton.pc` to the system
+      - The header install path can be configured, by setting the environment variable `HEADER_DIR`
+      - The pkgconf install path can be configured, by setting the environment variable `INSTALL_DIR`
+    - `make uninstall` - Removes installed headers
       - Custom install locations must be specified the same way as they were installed
     - `make lint` - Lints the library and tests using `clang-tidy`
-      - `make lint_tests` - Only lints the test implementations in `src/tests/`
-      - `make lint_all` - Lints everything
     - `make clean` - Cleans the build area (`build/`)
   - ### Flags:
     - `DEBUG`: `true / false` - Compiles the target in debug mode
     - `ARCH`: `[microarchitecture]` - Target a specific microarchitecture, defaults to `native`
     - `USE_LLVM_CPP`: `true / false` - Link against `libc++` instead of `libstdc++`
-    - `USE_SYSTEM`: `true / false` - Use the system copy of libtangle's headers, library and package config for the client code
+    - `USE_SYSTEM`: `true / false` - Use the system copy of libplankton's headers, library and package config for the client code
     - `CHECK_ADDRESS`: `true / false` - Enables `-fsanitize=address` for runtime memory error checking
     - `CHECK_UNDEFINED`: `true / false` - Enables `-fsanitize=undefined` for runtime undefined behaviour checking
     - `CHECK_THREADS`: `true / false` - Enables `-fsanitize=thread` for runtime data race checking 
@@ -47,11 +43,10 @@
     - `BUILD_DIR` - Use a different directory for temporary build system files
       - `./launch.sh` also respects this variable
     - `PREFIX_DIR` - Change the base install path
-      - `INSTALL_DIR` - Install `libtangle.so` and `tangle.pc` to a different location
-      - `HEADER_DIR` - Install libtangle headers to a different location
-      - `PKG_CONF_DIR` - Install `tangle.pc` to a different location
+      - `INSTALL_DIR` - Install `libplankton.so` and `plankton.pc` to a different location
+      - `HEADER_DIR` - Install libplankton headers to a different location
+      - `PKG_CONF_DIR` - Install `plankton.pc` to a different location
     - `TIDY` - Override default choice for `clang-tidy`
-    - `DISABLE_MONO_POOL`: `true / false` - Disables the legacy single thread pool API
 
 ## Debug mode:
   - To compile in debug mode, use `make debug`, `make debug-all` or `DEBUG=true make ...`
@@ -79,6 +74,6 @@
     - Internal headers at a higher level than the current file
     - For headers, the header with the corresponding public interface
   - Within each category the headers should be ordered alphabetically
-  - Any internal symbols should be placed in a `namespace TANGLE_INTERNAL tangle {}`
+  - Any internal symbols should be placed in a `namespace PLANKTON_INTERNAL tangle {}`
     - Symbol declarations should happen inside a nested `namespace internal {}`
-  - Any exposed symbols should be placed in a `namespace TANGLE_EXPOSED tangle {}`
+  - Any exposed symbols should be placed in a `namespace PLANKTON_EXPOSED tangle {}`
