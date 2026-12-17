@@ -53,8 +53,6 @@ namespace tests {
 
     //NOLINTBEGIN(cppcoreguidelines-avoid-non-const-global-variables)
     extern OutputHelper error;
-    extern OutputHelper warning;
-    extern OutputHelper status;
     extern OutputHelper normal;
     //NOLINTEND(cppcoreguidelines-avoid-non-const-global-variables)
   }
