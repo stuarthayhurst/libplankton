@@ -3,7 +3,6 @@
 
 #include <algorithm>
 #include <cstring>
-#include <string>
 #include <type_traits>
 
 //TODO: Convert to <simd> with C++26, drop header filter regex
@@ -594,30 +593,6 @@ namespace PLANKTON_INTERNAL plankton {
       std::memcpy(&dest[0], glm::value_ptr(destMat), sizeof(Mat<T, 4>));
 
       return dest;
-    }
-  }
-
-  //Utility / support functions
-  inline namespace maths {
-    template<typename T, unsigned int cols, unsigned int rows>
-             requires validMatrix<T, cols, rows>
-    inline std::string formatMatrix(const Mat<T, cols, rows>& matrix) {
-      std::string result;
-      for (unsigned int row = 0; row < rows; row++) {
-        if (row != 0) {
-          result += '\n';
-        }
-
-        for (unsigned int col = 0; col < cols; col++) {
-          if (col != 0) {
-            result += ", ";
-          }
-
-          result += std::to_string(matrix[col][row]);
-        }
-      }
-
-      return result;
     }
   }
 }

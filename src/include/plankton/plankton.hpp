@@ -10,6 +10,7 @@
 #include "maths/quaternionTypes.hpp"
 #include "maths/vector.hpp"
 #include "maths/vectorTypes.hpp"
+#include "utils/format.hpp"
 #include "utils/random.hpp"
 // IWYU pragma: end_exports
 

@@ -5,7 +5,6 @@
 #include <cmath>
 #include <cstring>
 #include <functional>
-#include <string>
 #include <type_traits>
 
 //TODO: Convert to <simd> with C++26, drop header filter regex
@@ -377,23 +376,6 @@ namespace PLANKTON_INTERNAL plankton {
       const std::experimental::fixed_size_simd<T, size> cSimd = bSimd - aSimd;
 
       return (T)std::sqrt(std::experimental::reduce(cSimd * cSimd, std::plus{}));
-    }
-  }
-
-  //Utility / support functions
-  inline namespace maths {
-    template<typename T, unsigned int size> requires validVector<T, size>
-    inline std::string formatVector(const Vec<T, size>& vector) {
-      std::string result;
-      for (unsigned int i = 0; i < size; i++) {
-        if (i != 0) {
-          result += ", ";
-        }
-
-        result += std::to_string(vector[i]);
-      }
-
-      return result;
     }
   }
 }

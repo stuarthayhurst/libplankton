@@ -4,7 +4,6 @@
 #include <algorithm>
 #include <cstring>
 #include <functional>
-#include <string>
 #include <type_traits>
 
 //TODO: Convert to <simd> with C++26, drop header filter regex
@@ -287,23 +286,6 @@ namespace PLANKTON_INTERNAL plankton {
       std::memcpy(&dest[0], glm::value_ptr(destMat), sizeof(Mat<T, size>));
 
       return dest;
-    }
-  }
-
-  //Utility / support functions
-  inline namespace maths {
-    template<typename T> requires validQuaternion<T>
-    inline std::string formatQuaternion(const Quat<T>& quaternion) {
-      std::string result;
-      for (unsigned int i = 0; i < 4; i++) {
-        if (i != 0) {
-          result += ", ";
-        }
-
-        result += std::to_string(quaternion[0][i]);
-      }
-
-      return result;
     }
   }
 }
