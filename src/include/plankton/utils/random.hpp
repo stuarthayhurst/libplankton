@@ -8,7 +8,7 @@
 #include "../visibility.hpp"
 
 namespace PLANKTON_EXPOSED plankton {
-  namespace utils {
+  inline namespace utils {
     namespace internal {
       //Don't use these directly, use the helpers instead
       //NOLINTBEGIN(cppcoreguidelines-avoid-non-const-global-variables)
