@@ -103,8 +103,10 @@ else
   CLIENT_PKG_CONF_FILE := plankton
 endif
 
-CLIENT_CXXFLAGS := $(CXXFLAGS) $(shell pkg-config $(CLIENT_PKG_CONF_ARGS) --cflags $(CLIENT_PKG_CONF_FILE))
-CLIENT_LDFLAGS := $(LDFLAGS) $(shell pkg-config $(CLIENT_PKG_CONF_ARGS) --libs $(CLIENT_PKG_CONF_FILE))
+CLIENT_CXXFLAGS := $(CXXFLAGS) $(shell pkg-config $(CLIENT_PKG_CONF_ARGS) \
+                                 --cflags $(CLIENT_PKG_CONF_FILE))
+CLIENT_LDFLAGS := $(LDFLAGS) $(shell pkg-config $(CLIENT_PKG_CONF_ARGS) \
+                               --libs $(CLIENT_PKG_CONF_FILE))
 
 #Recipe-specific client arguments
 MATHSTEST_EXTRA_LDFLAGS := -lm
