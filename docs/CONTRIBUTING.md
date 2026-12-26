@@ -12,7 +12,7 @@
 
 ## Build system:
   - ### Targets:
-    - `build`, `all`, `tests`, `debug`, `maths` and `lint*` support `-j[CORE COUNT]`
+    - `build`, `all`, `tests`, `debug`, `maths` and `lint-*` support `-j[CORE COUNT]`
     - `make build` - Builds the tests
     - `make all` - Builds the tests
     - `make tests` - Builds the tests
@@ -25,8 +25,8 @@
     - `make uninstall` - Removes installed headers
       - Custom install locations must be specified the same way as they were installed
     - `make lint` - Lints the library using `clang-tidy`
-      - `make lint_tests` - Only lints the tests using `clang-tidy`
-      - `make lint_all` - Lints everything
+      - `make lint-tests` - Only lints the tests using `clang-tidy`
+      - `make lint-all` - Lints everything
     - `make clean` - Cleans the build area (`build/`)
   - ### Flags:
     - `DEBUG`: `true / false` - Compiles the target in debug mode
