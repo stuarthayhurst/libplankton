@@ -1,3 +1,5 @@
+//Changes must be synced with libtangle (https://github.com/stuarthayhurst/libtangle)
+
 #ifndef TESTLOGGING
 #define TESTLOGGING
 

@@ -1,3 +1,5 @@
+//Changes must be synced with libtangle (https://github.com/stuarthayhurst/libtangle)
+
 #include <iostream>
 #include <mutex>
 #include <string>
