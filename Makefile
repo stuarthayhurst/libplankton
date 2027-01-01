@@ -52,7 +52,7 @@ endif
 
 
 ifeq ($(DEBUG),true)
-  CXXFLAGS += -DPLANKTON_DEBUG -g -Og -fno-omit-frame-pointer
+  CXXFLAGS += -g -Og -fno-omit-frame-pointer
 
   #Enable ASan and UBSan by default in debug mode if nothing incompatible is enabled
   ifeq (,$(filter true,$(CHECK_THREADS) $(CHECK_TYPES) $(CHECK_MEMORY)))
